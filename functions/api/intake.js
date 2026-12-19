@@ -32,9 +32,9 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Invalid form data' }, 400);
   }
 
-  // Keep only short text values, cap field count and length.
+  // Keep only short text values, cap field count (800 covers 15 properties) and length.
   const clean = {};
-  for (const [k, v] of Object.entries(data).slice(0, 400)) {
+  for (const [k, v] of Object.entries(data).slice(0, 800)) {
     clean[String(k).slice(0, 120)] = String(v ?? '').slice(0, 2000);
   }
 
